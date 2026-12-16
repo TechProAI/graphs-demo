@@ -1,0 +1,46 @@
+.plant-summary {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 16px;
+  color: white;
+}
+
+.plant-summary-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.plant-legends {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plant-legend {
+  display: grid;
+  grid-template-columns: 10px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.plant-legend:hover,
+.plant-legend.active {
+  background: #1f2937;
+  border-color: #374151;
+}
