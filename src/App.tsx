@@ -3,6 +3,7 @@ import { kpiData } from './data/kpiData';
 import './App.css';
 import PlantSummary from './components/PlantSummary/PlantSummary';
 import GaugeChart from './components/GaugeChart/GaugeChart';
+import HorizontalBarChart from './components/HorizontalBarChart/HorizontalBarChart';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
     </div>
     <PlantSummary />
     <GaugeChart value={61.9}/>
+    <HorizontalBarChart />
     </>
   );
 }
