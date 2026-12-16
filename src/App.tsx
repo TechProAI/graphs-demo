@@ -2,6 +2,7 @@ import KpiCard from './components/KpiCard/KpiCard';
 import { kpiData } from './data/kpiData';
 import './App.css';
 import PlantSummary from './components/PlantSummary/PlantSummary';
+import GaugeChart from './components/GaugeChart/GaugeChart';
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       ))}
     </div>
     <PlantSummary />
+    <GaugeChart value={61.9}/>
     </>
   );
 }
