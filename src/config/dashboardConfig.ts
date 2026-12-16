@@ -1,3 +1,3 @@
 export const dashboardConfig = {
-  title: 'Quality Dashboard',
+  title: 'Digital Quality Twin',
 };
