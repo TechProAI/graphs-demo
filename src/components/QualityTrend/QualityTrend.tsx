@@ -1,86 +1,80 @@
-import ReactECharts from 'echarts-for-react'
-import type { EChartsOption } from 'echarts'
-
+import { useState } from 'react';
+import ReactECharts from 'echarts-for-react';
+import type { EChartsOption } from 'echarts';
+import { qualityTrendData } from '../../data/qualityTrendData';
+import type { KpiType } from '../../data/qualityTrendData';
 
 export default function QualityTrend() {
+  const [selectedKpi, setSelectedKpi] =
+    useState<KpiType>('FPY');
 
-    const option: EChartsOption = {
-        tooltip: {
-            trigger: 'axis',
+  const trend = qualityTrendData[selectedKpi];
+
+  const option: EChartsOption = {
+    tooltip: {
+      trigger: 'axis',
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    },
+    yAxis: {
+      type: 'value',
+      scale: true,
+      axisLabel: {
+        formatter: `{value}${trend.unit}`,
+      },
+    },
+    series: [
+      {
+        name: selectedKpi,
+        type: 'line',
+        data: trend.data,
+        smooth: true,
+        itemStyle: {
+          color: trend.color,
         },
-
-        legend: {
-            bottom: 0,
+        lineStyle: {
+          color: trend.color,
+          width: 2,
         },
-
-        xAxis: {
-            type: 'category',
-            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        markLine: {
+          symbol: 'none',
+          lineStyle: {
+            color: '#f59e0b',
+            type: 'dashed',
+          },
+          label: {
+            formatter: `Target: {c}${trend.unit}`,
+          },
+          data: [
+            { yAxis: trend.target },
+          ],
         },
+      },
+    ],
+  };
 
-        yAxis: {
-            type: 'value',
-            min: 85,
-            max: 100,
-            axisLabel: {
-                formatter: '{value}%'
-            },
-        },
+  return (
+    <div>
+      <h3>Quality Trend Analysis</h3>
 
-        series: [
-            {
-                name: 'Current FPY',
-                type: 'line',
-                data: [92, 95, 93, 96, 94],
-                lineStyle: {
-                    color: '#22c55e',
-                    width: 2,
-                },
-                itemStyle: {
-                    color: '#22c55e',
-                },
-                markLine: {
-                    silent: true,
+      <select
+        value={selectedKpi}
+        onChange={(e) =>
+          setSelectedKpi(e.target.value as KpiType)
+        }
+      >
+        <option value="FPY">First Pass Yield</option>
+        <option value="MDR">Manufacturing Defect Rate</option>
+        <option value="COPQ">Cost of Poor Quality</option>
+      </select>
 
-                    symbol: 'none',
-
-                    lineStyle: {
-                        color: '#f59e0b',
-                        type: 'dashed',
-                        width: 2,
-                    },
-
-                    label: {
-                        show: true,
-                        formatter: 'Target: {c}%'
-                    },
-
-                    data: [
-                        {
-                            yAxis: 92
-                        },
-                    ],
-                },
-            },
-            {
-                name: 'Previous FPY',
-                type: 'line',
-                data: [89, 92, 91, 93, 92],
-                lineStyle: {
-                    color: '#3b82f6',
-                    width: 2,
-                },
-                itemStyle: {
-                    color: '#3b82f6'
-                },
-            }
-        ]
-    }
-
-    return (
-        <ReactECharts 
-            option={option}
-            style={{ height: 300, width: '100%' }}
-        />
-    )
+      <ReactECharts
+        option={option}
+        notMerge={true}
+        style={{ height: 300, width: '100%' }}
+      />
+    </div>
+  );
 }
