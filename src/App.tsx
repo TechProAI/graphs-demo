@@ -4,6 +4,7 @@ import './App.css';
 import PlantSummary from './components/PlantSummary/PlantSummary';
 import GaugeChart from './components/GaugeChart/GaugeChart';
 import HorizontalBarChart from './components/HorizontalBarChart/HorizontalBarChart';
+import QualityTrend from './components/QualityTrend/QualityTrend';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
     <PlantSummary />
     <GaugeChart value={61.9}/>
     <HorizontalBarChart />
+    <QualityTrend />
     </>
   );
 }
