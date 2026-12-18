@@ -1,7 +1,7 @@
 import ReactECharts from 'echarts-for-react';
 import * as echarts from 'echarts';
 import type { EChartsOption } from 'echarts';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import worldMap from '../../assets/world.geojson?raw';
 import { plantLocations } from '../../data/plantLocations';
@@ -27,6 +27,7 @@ const statusLabels = {
 
 export default function WorldMap() {
   const chartRef = useRef<InstanceType<typeof ReactECharts>>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   // Prepare marker data
   const markerData = plantLocations.map((plant) => ({
@@ -68,6 +69,50 @@ export default function WorldMap() {
       originY: chart.getHeight() / 2,
     });
   };
+
+  const handleFullscreen = async () => {
+    const container = containerRef.current;
+
+    if (!container) return;
+
+    try {
+      if (document.fullscreenElement === container) {
+        await document.exitFullscreen();
+      } else {
+        await container.requestFullscreen();
+      }
+    } catch (error) {
+      console.error('Fullscreen operation failed:', error);
+    }
+  };
+
+  useEffect(() => {
+    let frameId: number;
+
+    const handleFullscreenChange = () => {
+      cancelAnimationFrame(frameId);
+
+      frameId = requestAnimationFrame(() => {
+        const chart = chartRef.current?.getEchartsInstance();
+
+        chart?.resize();
+      });
+    };
+
+    document.addEventListener(
+      'fullscreenchange',
+      handleFullscreenChange
+    );
+
+    return () => {
+      document.removeEventListener(
+        'fullscreenchange',
+        handleFullscreenChange
+      );
+
+      cancelAnimationFrame(frameId);
+    };
+  }, []);
 
   // Chart configuration
   const option: EChartsOption = {
@@ -168,7 +213,10 @@ export default function WorldMap() {
   };
 
   return (
-    <div className="world-map-container">
+    <div
+      ref={containerRef}
+      className="world-map-container"
+    >
       {/* World Map */}
       <ReactECharts
         ref={chartRef}
@@ -224,6 +272,17 @@ export default function WorldMap() {
           title="Zoom out"
         >
           −
+        </button>
+
+        <button
+          type="button"
+          className="map-control-btn"
+          onClick={handleFullscreen}
+          aria-label="Toggle fullscreen"
+          title="Toggle fullscreen"
+        >
+          <span className="enter-fullscreen">⤢</span>
+          <span className="exit-fullscreen">⤡</span>
         </button>
       </div>
     </div>
