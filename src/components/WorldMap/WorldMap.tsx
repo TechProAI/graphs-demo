@@ -1,7 +1,7 @@
 import ReactECharts from 'echarts-for-react';
 import * as echarts from 'echarts';
 import type { EChartsOption } from 'echarts';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import worldMap from '../../assets/world.geojson?raw';
 import { plantLocations } from '../../data/plantLocations';
@@ -26,6 +26,10 @@ const statusLabels = {
 };
 
 export default function WorldMap() {
+
+  const [selectedPlantId, setSelectedPlantId] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(1.15);
+
   const chartRef = useRef<InstanceType<typeof ReactECharts>>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -56,18 +60,9 @@ export default function WorldMap() {
 
   // Zoom functionality
   const handleZoom = (factor: number) => {
-    const chart = chartRef.current?.getEchartsInstance();
-
-    if (!chart) return;
-
-    chart.dispatchAction({
-      type: 'geoRoam',
-      componentType: 'geo',
-      geoIndex: 0,
-      zoom: factor,
-      originX: chart.getWidth() / 2,
-      originY: chart.getHeight() / 2,
-    });
+    setZoom((previousZoom) =>
+      Math.min(5, Math.max(1, previousZoom * factor))
+    );
   };
 
   const handleFullscreen = async () => {
@@ -114,6 +109,30 @@ export default function WorldMap() {
     };
   }, []);
 
+  const handlePlantClick = (params: {
+    componentType: string;
+    seriesIndex: number;
+    dataIndex: number;
+  }) => {
+    console.log(params.componentType)
+    console.log(params.seriesIndex)
+    console.log(params.dataIndex)
+    if (
+      params.componentType !== 'series' ||
+      params.seriesIndex !== 1
+    ) {
+      return;
+    }
+
+    const plant = plantLocations[params.dataIndex];
+
+    if (!plant) return;
+
+    setSelectedPlantId((previousId) =>
+      previousId === plant.id ? null : plant.id
+    );
+  };
+
   // Chart configuration
   const option: EChartsOption = {
     backgroundColor: '#101916',
@@ -154,7 +173,7 @@ export default function WorldMap() {
       map: 'world',
       nameProperty: 'NAME',
       roam: false,
-      zoom: 1.15,
+      zoom: zoom,
 
       scaleLimit: {
         min: 1,
@@ -181,29 +200,54 @@ export default function WorldMap() {
       {
         type: 'scatter',
         coordinateSystem: 'geo',
-        data: markerData,
-        symbolSize: 24,
         silent: true,
         z: 2,
 
-        itemStyle: {
-          opacity: 0.14,
-        },
+        data: markerData.map((marker, index) => {
+          const isSelected =
+            plantLocations[index].id === selectedPlantId;
+
+          return {
+            ...marker,
+
+            symbolSize: isSelected ? 36 : 24,
+
+            itemStyle: {
+              ...marker.itemStyle,
+              opacity: isSelected ? 0.35 : 0.14,
+            },
+          };
+        }),
       },
 
       // Inner solid circle
       {
         type: 'scatter',
         coordinateSystem: 'geo',
-        data: markerData,
-        symbolSize: 9,
         z: 3,
 
-        itemStyle: {
-          opacity: 1,
-          borderColor: '#101916',
-          borderWidth: 1.5,
-        },
+        data: markerData.map((marker, index) => {
+          const isSelected =
+            plantLocations[index].id === selectedPlantId;
+
+          return {
+            ...marker,
+
+            symbolSize: isSelected ? 15 : 9,
+
+            itemStyle: {
+              ...marker.itemStyle,
+              opacity: 1,
+              borderColor: isSelected
+                ? '#ffffff'
+                : '#101916',
+              borderWidth: isSelected ? 2 : 1.5,
+
+              shadowBlur: isSelected ? 12 : 0,
+              shadowColor: marker.itemStyle.color,
+            },
+          };
+        }),
 
         emphasis: {
           scale: 1.5,
@@ -211,6 +255,10 @@ export default function WorldMap() {
       },
     ],
   };
+
+  const selectedPlant = plantLocations.find(
+    (plant) => plant.id === selectedPlantId
+  );
 
   return (
     <div
@@ -221,8 +269,26 @@ export default function WorldMap() {
       <ReactECharts
         ref={chartRef}
         option={option}
+        onEvents={{
+          click: handlePlantClick,
+        }}
         style={{ height: '100%', width: '100%' }}
       />
+      {selectedPlant && (
+        <div className="selected-plant-info">
+          <h4>{selectedPlant.name}</h4>
+
+          <p>Score: {selectedPlant.score}</p>
+
+          <span
+            style={{
+              color: statusColors[selectedPlant.status],
+            }}
+          >
+            {statusLabels[selectedPlant.status]}
+          </span>
+        </div>
+      )}
 
       {/* Performance Legend */}
       <div className="map-legend">

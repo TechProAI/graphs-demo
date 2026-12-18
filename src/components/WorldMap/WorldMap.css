@@ -148,6 +148,39 @@
   display: inline;
 }
 
+.selected-plant-info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+
+  min-width: 150px;
+  padding: 14px 18px;
+
+  background-color: rgba(13, 21, 18, 0.95);
+  border: 1px solid #34443c;
+  border-radius: 10px;
+
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.selected-plant-info h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.selected-plant-info p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #b6c2bc;
+}
+
+.selected-plant-info span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
 /* Responsive Design */
 
 @media (max-width: 768px) {
