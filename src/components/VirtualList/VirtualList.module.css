@@ -27,7 +27,7 @@
 .row > * { min-width: 0; }
 .row:hover, .row:focus-within { background: #16231d; }
 .evidence, .muted { color: #a6b7af; }
-.evidence { padding-right: 12px; line-height: 22px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.evidence { padding-right: 12px; line-height: 22px; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .badge {
   width: fit-content; padding: 5px 12px; border-radius: 20px;
   font-size: 13px; font-weight: 600; background: #182c3d; color: #83c4fd;
