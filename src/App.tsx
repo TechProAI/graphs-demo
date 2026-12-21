@@ -6,6 +6,7 @@ import GaugeChart from './components/GaugeChart/GaugeChart';
 import HorizontalBarChart from './components/HorizontalBarChart/HorizontalBarChart';
 import QualityTrend from './components/QualityTrend/QualityTrend';
 import WorldMap from './components/WorldMap/WorldMap';
+import VirtualList from './components/VirtualList/VirtualList';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
     <HorizontalBarChart />
     <QualityTrend />
     <WorldMap />
+    <VirtualList />
     </>
   );
 }

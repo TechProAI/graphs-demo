@@ -1,0 +1,20 @@
+.virtual-list-container {
+  background-color: #101916;
+  border: 1px solid #26332d;
+  border-radius: 10px;
+  padding: 16px;
+  color: #ffffff;
+}
+
+.virtual-row {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid #26332d;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.virtual-row:hover {
+  background-color: #1b2b23;
+}
