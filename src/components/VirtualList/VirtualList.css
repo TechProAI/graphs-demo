@@ -1,20 +1,163 @@
 .virtual-list-container {
-  background-color: #101916;
+  background-color: #0d1512;
   border: 1px solid #26332d;
   border-radius: 10px;
-  padding: 16px;
+  padding: 20px;
   color: #ffffff;
+  min-width: 0;
 }
 
+.virtual-list-container h3 {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #89958e;
+}
+/* Scrollable container */
+
+.virtual-list-wrapper {
+  height: 394px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 44px;
+}
+
+/* Minimum table width */
+
+.virtual-table {
+  min-width: 1250px;
+}
+.virtual-header,
 .virtual-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 10% 18% 13% 14% 12% 7% 7% 9% 10%;
   align-items: center;
-  padding: 0 16px;
-  border-bottom: 1px solid #26332d;
+  padding: 0 12px;
   box-sizing: border-box;
+}
+/* Fixed header */
+
+.virtual-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  height: 44px;
+  background-color: #101b16;
+  border-bottom: 1px solid #26332d;
+
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a7b9af;
+}
+
+/* Individual rows */
+
+.virtual-row {
   font-size: 14px;
+  border-bottom: 1px solid #1b2722;
+  color: #dce5df;
 }
 
 .virtual-row:hover {
+  background-color: #16231d;
+}
+
+.virtual-row > * {
+  min-width: 0;
+}
+.virtual-row:hover {
   background-color: #1b2b23;
+}
+
+.alert-evidence {
+  color: #929f98;
+  line-height: 22px;
+  padding-right: 12px;
+}
+
+.alert-age {
+  color: #929f98
+}
+
+/* Footer */
+
+.virtual-footer {
+  padding: 16px 12px;
+  border-top: 1px solid #26332d;
+  font-size: 13px;
+  color: #89958e;
+  text-align: right;
+}
+
+.virtual-list-wrapper::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.virtual-list-wrapper::-webkit-scrollbar-track {
+  background-color: #0d1512;
+}
+
+.virtual-list-wrapper::-webkit-scrollbar-thumb {
+  background-color: #293a32;
+  border-radius: 10px;
+}
+
+.virtual-list-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #40584b;
+}
+
+.virtual-list-wrapper::-webkit-scrollbar-corner {
+  background-color: #0d1512;
+}
+
+/* Severity badges */
+
+.severity-badge {
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.severity-badge.critical {
+  background-color: #371d1d;
+  color: #ef5350;
+}
+
+.severity-badge.high {
+  background-color: #332817;
+  color: #f5a623;
+}
+
+.severity-badge.medium {
+  background-color: #153023;
+  color: #78d99a;
+}
+
+.severity-badge.low {
+  background-color: #182c3d;
+  color: #60a5fa;
+}
+
+/* Investigate button */
+
+.investigate-btn {
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #293931;
+  background-color: #19231f;
+  color: #c3cec7;
+  cursor: pointer;
+}
+
+.investigate-btn:hover {
+  background-color: #294035;
+  color: #ffffff;
 }

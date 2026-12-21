@@ -1,0 +1,49 @@
+.panel, .panel * { box-sizing: border-box; }
+.panel {
+  width: 100%; min-width: 0; max-width: 100%;
+  padding: 20px; text-align: left; color-scheme: dark;
+  background: #0d1512; color: #e3ede8;
+  font: 15px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #25362e; border-radius: 12px;
+}
+.panel h3, .header {
+  color: #a7b9af; font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.2px;
+}
+.panel h3 { margin: 0 0 14px; }
+.horizontal { overflow-x: auto; overflow-y: hidden; }
+.table { min-width: 1250px; }
+.header, .row {
+  display: grid; align-items: center;
+  grid-template-columns: 10% 18% 13% 14% 12% 7% 7% 9% 10%;
+  padding: 0 12px;
+}
+.header, .body { scrollbar-gutter: stable; }
+.header { height: 44px; background: #111c17; overflow: hidden; border-bottom: 1px solid #26332d; }
+.body { overscroll-behavior-y: contain; }
+.body, .header, .horizontal { scrollbar-color: #354b41 #0d1512; }
+.row { color: #e3ede8; border-bottom: 1px solid #1e2d25; }
+.row > * { min-width: 0; }
+.row:hover, .row:focus-within { background: #16231d; }
+.evidence, .muted { color: #a6b7af; }
+.evidence { padding-right: 12px; line-height: 22px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.badge {
+  width: fit-content; padding: 5px 12px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; background: #182c3d; color: #83c4fd;
+}
+.badge[data-severity='Critical'] { color:#ff8888; background:#371d1d; }
+.badge[data-severity='High'] { color:#ffb34b; background:#322817; }
+.badge[data-severity='Medium'] { color:#7fdfa3; background:#142f22; }
+.badge::before { content:'●'; font-size: 10px; margin-right: 6px; }
+.panel button {
+  color: #d5e3db; background: #19231f; font: 500 14px/1.4 system-ui, sans-serif;
+  padding: 7px 11px; border: 1px solid #314238; border-radius: 6px;
+  cursor: pointer; width: fit-content;
+}
+.panel button:hover { background: #294035; }
+.panel footer { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; padding-top:14px; border-top:1px solid #26332d; color:#a1b3aa; font-size:14px; }
+.panel footer b { color: #78d99a; }
+.panel dialog { padding: 24px; color: #e3ede8; background: #101b16; border: 1px solid #314238; border-radius: 12px; }
+.panel dialog::backdrop { background: #040907b5; }
+.warning { padding: 20px 12px; color: #ffb34b; }
