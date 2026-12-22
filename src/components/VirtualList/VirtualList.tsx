@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { List, type RowComponentProps } from 'react-window';
+import { List, useDynamicRowHeight, type RowComponentProps } from 'react-window';
 import { alerts, type Alert } from '../../data/alerts';
 import css from './VirtualList.module.css';
 
@@ -50,7 +50,14 @@ export default function VirtualList() {
     setSelected(item);
     dialog.current?.showModal();
   }, []);
-  const reportRows = useCallback((_: Range, mounted: Range) => setRange(mounted), []);
+  const reportRows = useCallback((visible: Range, mounted: Range) => {
+    console.log('Visible rows:', visible);
+    console.log('Mounted rows:', mounted);
+    setRange(mounted)
+  }, []);
+  const rowHeight = useDynamicRowHeight({
+    defaultRowHeight: 100,
+  })
 
   return (
     <section className={css.panel} aria-label="Remaining queue">
@@ -69,7 +76,7 @@ export default function VirtualList() {
               style={{ height: 350, width: '100%' }}
               rowComponent={AlertRow}
               rowCount={alerts.length}
-              rowHeight={100}
+              rowHeight={rowHeight}
               rowProps={{ alerts, onInvestigate }}
               overscanCount={3}
               onRowsRendered={reportRows}
