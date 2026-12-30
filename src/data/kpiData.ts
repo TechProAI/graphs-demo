@@ -1,5 +1,4 @@
-import type { KpiCardProps } from
-  '../components/KpiCard/KpiCard.types';
+import type { KpiCardProps } from "../pages/ExecutiveSummary/components/KpiCard/KpiCard.types";
 
 export const kpiData: KpiCardProps[] = [
   {
@@ -37,5 +36,14 @@ export const kpiData: KpiCardProps[] = [
     target: '1%',
     higherIsBetter: false,
     trendData: [1.1, 0.9, 1.0, 0.8, 0.9, 0.8],
+  },
+  {
+    id: 'waranty',
+    title: 'Waranty Cost',
+    value: '€1.84M',
+    change: -0.1,
+    target: '1%',
+    higherIsBetter: false,
+    trendData: [1.4, 1.2, 1.0, 0.8, 0.9, 0.8],
   },
 ];

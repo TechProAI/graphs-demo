@@ -1,27 +1,33 @@
-import KpiCard from './components/KpiCard/KpiCard';
-import { kpiData } from './data/kpiData';
+import { Navigate, Route, Routes } from 'react-router';
+
 import './App.css';
-import PlantSummary from './components/PlantSummary/PlantSummary';
-import GaugeChart from './components/GaugeChart/GaugeChart';
-import HorizontalBarChart from './components/HorizontalBarChart/HorizontalBarChart';
-import QualityTrend from './components/QualityTrend/QualityTrend';
-import WorldMap from './components/WorldMap/WorldMap';
-import VirtualList from './components/VirtualList/VirtualList';
+import DashboardLayout from './layouts/DashboardLayout';
+import ExecutiveSummary from './pages/ExecutiveSummary/ExecutiveSummary';
+import Product360 from './pages/Product360/Product360';
+import FactoryDigitalTwin from './pages/FactoryDigitalTwin/FactoryDigitalTwin';
+import COPQ from './pages/COPQ/COPQ';
+import Predict from './pages/Predict/Predict';
+import Connectors from './pages/Connectors/Connectors';
+import LiveSQLEngine from './pages/LiveSQLEngine/LiveSQLEngine';
+import Investigation from './pages/Investigation/Investigation';
+
 
 function App() {
   return (
     <>
-    <div className="kpi-grid">
-      {kpiData.map((kpi) => (
-        <KpiCard key={kpi.id} {...kpi} />
-      ))}
-    </div>
-    <PlantSummary />
-    <GaugeChart value={61.9}/>
-    <HorizontalBarChart />
-    <QualityTrend />
-    <WorldMap />
-    <VirtualList />
+      <Routes>
+        <Route path='/' element={<DashboardLayout />}>
+          <Route index element={<Navigate to='executive-summary' replace />} />
+          <Route path='executive-summary' element={<ExecutiveSummary />}/>
+          <Route path='product' element={<Product360 />}/>
+          <Route path='investigate' element={<Investigation />}/>
+          <Route path='factory' element={<FactoryDigitalTwin />}/>
+          <Route path='copq' element={<COPQ />}/>
+          <Route path='predict' element={<Predict />}/>
+          <Route path='connectors' element={<Connectors />}/>
+          <Route path='sql-engine' element={<LiveSQLEngine />}/>
+        </Route>
+      </Routes>
     </>
   );
 }

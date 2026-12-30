@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { List, useDynamicRowHeight, type RowComponentProps } from 'react-window';
-import { alerts, type Alert } from '../../data/alerts';
+import { alerts, type Alert } from '../../../../data/alerts';
 import css from './VirtualList.module.css';
 
 const columns = ['Severity', 'Alert', 'Evidence', 'Plant', 'Line', 'Risk', 'FPY', 'Age', 'Action'];

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import ReactECharts from 'echarts-for-react';
 import type { EChartsOption } from 'echarts';
-import { qualityTrendData } from '../../data/qualityTrendData';
-import type { KpiType } from '../../data/qualityTrendData';
+import { qualityTrendData } from '../../../../data/qualityTrendData';
+import type { KpiType } from '../../../../data/qualityTrendData';
 
 export default function QualityTrend() {
   const [selectedKpi, setSelectedKpi] =

@@ -1,0 +1,224 @@
+.sidebar-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #0C1210;
+    color: white;
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    border-right: 1px solid #202B26;
+
+    width: 200px;
+    min-width: 200px;
+    height: 100vh;
+    overflow: hidden;
+
+    transition: width 300ms ease-in-out, min-width 300ms ease-in-out;
+}
+/* UPDATED: Both logo versions occupy the same grid area.
+   This allows them to fade between each other. */
+.sidebar-top {
+    display: grid;
+}
+
+/* NEW: Both logo containers remain mounted for animation. */
+.sidebar-collapsed-view,
+.sidebar-expanded-view {
+    grid-area: 1 / 1;
+    transition: opacity 250ms ease, transform 250ms ease;
+}
+
+/* NEW: Compact Schneider Electric logo. */
+.sidebar-collapsed-view {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-5px);
+}
+
+/* NEW: Expanded logo and text. */
+.sidebar-expanded-view {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    min-width: 0;
+}
+
+/* NEW: When collapsed, show the compact logo. */
+.collapsed-sidebar .sidebar-collapsed-view {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* NEW: When collapsed, fade out the full logo and text. */
+.collapsed-sidebar .sidebar-expanded-view {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-5px);
+}
+.collapsed-sidebar {
+    width: 60px;
+    min-width: 60px;
+}
+.expanded-sidebar {
+    width: 200px;
+    min-width: 200px;
+}
+.sidebar-top {
+    padding: 15px;
+    border-bottom: 1px solid #202B26;
+    white-space: nowrap;
+}
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.se-logo, .se-mark {
+    flex-shrink: 0;
+}
+.dqt-title {
+    color: #7E8B84;
+    letter-spacing: .14em;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+.powered-by {
+    display: flex;
+    gap: 6px;
+    color: #5A655F;
+    font-size: 9px;
+    letter-spacing: .1em;
+    margin-top: 8px;
+    align-items: center;
+}
+.sidebar-nav-expanded {
+    padding: 15px;
+}
+.sidebar-nav-collapsed {
+    padding: 10px;
+}
+.sidebar-footer {
+    border-top: 1px solid #202B26;
+    padding: 10px;
+}
+.sidebar-footer button {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+    background-color: #0C1210;
+    padding: 7px 7px;
+    color: #B4C0B8;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+/* UPDATED: Keep the footer arrow centered when collapsed. */
+.sidebar-footer .collapsed-button {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+.sidebar-footer button:hover {
+    background-color: #16201C;
+}
+/* NEW: Indicate that manual expansion is unavailable on narrow screens. */
+.sidebar-footer button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.collapse-arrow {
+    transform: rotate(180deg);
+    display: inline-flex;
+    margin-bottom: 1px;
+}
+.expand-arrow {
+    display: inline-flex;
+}
+.collapse-label {
+    font-size: 12px;
+    margin-top: 1px;
+    white-space: nowrap;
+}
+.sidebar-nav {
+    color: white;
+}
+.sidebar-nav p{
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 9.5px;
+    letter-spacing: .13em;
+    padding: 12px 10px 6px;
+    color: #5A655F;
+    text-transform: uppercase;
+}
+.sidebar-nav .nav-links button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: start;
+    color: #B4C0B8;
+    background: none;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12.5px;
+    text-align: left;
+    white-space: nowrap;
+    outline: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+.sidebar-nav-collapsed .nav-links button {
+    display: flex;
+    justify-content: center;
+    padding: 8px 8px;
+    width: auto;
+}
+.nav-links a {
+    text-decoration: none;
+}
+.sidebar-nav .nav-links button:hover {
+    background-color: #16201C;
+}
+.sidebar-nav .nav-links .active-tab {
+    background: #3dcd5821;
+}
+.active-tab span {
+    color: #3DCD58;
+    font-weight: 600;
+}
+.icon {
+    min-width: 15px;
+    min-height: 15px;
+}
+
+@media (max-width: 900px) {
+    .sidebar-main {
+        width: 60px;
+        min-width: 60px;
+    }
+
+    .sidebar-expanded-view {
+        opacity: 0;
+    }
+
+    .sidebar-collapsed-view {
+        display: block;
+    }
+
+    .sidebar-nav .nav-links button {
+        padding: 10px 0;
+        justify-content: center;
+    }
+}
+/* @media (max-width: 1300px) {
+    .sidebar-nav .nav-links button {
+        width: 100%;
+    }
+} */

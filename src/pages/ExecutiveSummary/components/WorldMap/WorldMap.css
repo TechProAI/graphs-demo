@@ -1,15 +1,51 @@
 /* World Map Container */
 
 .world-map-container {
-  position: relative;
-  width: 100%;
-  height: 500px;
+  width: 85%;
+  height: 400px;
   min-width: 0;
-  background-color: #101916;
+  
   border: 1px solid #26332d;
   border-radius: 12px;
-  overflow: hidden;
+  
   box-sizing: border-box;
+}
+.world-map-container p {
+  color: white;
+}
+.world-map-container .world-map-header {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px;
+}
+.world-map-container .world-map-header .map-title {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #7E8B84;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .11em;
+  font-size: 10px;
+}
+.world-map-container .world-map-header .map-details {
+  color: #5A655F;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+}
+.world-map-container .world-map-header .map-info {
+  text-transform: uppercase;
+  color: #5A655F;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: .11em;
+}
+
+.world-map-main {
+  position: relative;
+  width: calc( 100% - 20px );
+  height: calc( 350px - 20px );
+  background-color: #101916;
+  overflow: hidden;
+  margin: 10px;
 }
 
 /* Performance Legend */
