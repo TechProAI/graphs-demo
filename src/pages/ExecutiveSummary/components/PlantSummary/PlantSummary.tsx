@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ReactECharts from 'echarts-for-react';
 import type { EChartsOption } from 'echarts';
-import { plantSummaryData } from '../../data/plantSummaryData';
+import { plantSummaryData } from '../../../../data/plantSummaryData';
 import './PlantSummary.css';
 
 export default function PlantSummary() {
@@ -38,7 +38,7 @@ export default function PlantSummary() {
         color: '#ffffff',
       },
       subtextStyle: {
-        fontSize: 12,
+        fontSize: 9,
         color: '#9ca3af',
       },
     },
@@ -75,7 +75,13 @@ export default function PlantSummary() {
 
   return (
     <div className="plant-summary">
-      <h3>Plant Summary</h3>
+      <div className='plant-summary-header'>
+        <p className='plant-summary-title'>Plant Summary</p>
+        <p className='total-plants'>24 plants in scope</p>
+        <button className='view-plants-btn'><span>View all plants</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"></path></svg></button>
+        <p className='plants-summary-source'>Source</p>
+      </div>
+      
 
       <div className="plant-summary-content">
         <ReactECharts
@@ -105,11 +111,11 @@ export default function PlantSummary() {
                 style={{ backgroundColor: plant.color }}
               />
 
-              <span>{plant.name}</span>
+              <span className='legend-name'>{plant.name}</span>
 
-              <strong>{plant.value}</strong>
+              <span className='legend-value'>{plant.value}</span>
 
-              <span>
+              <span className='legend-percent'>
                 {total
                   ? ((plant.value / total) * 100).toFixed(1)
                   : 0}

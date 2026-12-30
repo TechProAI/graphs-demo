@@ -1,0 +1,16 @@
+.executive-summary {
+  margin: 0 auto;
+}
+.executive-summary .kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(150px, 1fr)
+  );
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.world-plant {
+    display: flex;
+    gap: 20px;
+}

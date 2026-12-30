@@ -1,0 +1,87 @@
+.plant-summary {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  background: #0C1210;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 16px;
+  color: white;
+}
+
+.plant-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plant-summary-title {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #7E8B84;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .11em;
+  font-size: 10px;
+}
+.total-plants {
+  color: #5A655F;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+}
+.view-plants-btn {
+  padding: 8px 4px;
+  align-items: center;
+  display: flex;
+  background-color: #16201C;
+  border: 1px solid #202B26;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #B4C0B8;
+}
+.plant-summary-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.plant-legends {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plant-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 11.5px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.legend-name {
+  color: #B4C0B8;
+}
+.legend-value {
+  font-weight: 600;
+  margin-left: auto;
+}
+.legend-percent {
+  color: #5A655F;
+  text-align: right;
+}
+.plant-legend:hover,
+.plant-legend.active {
+  background: #1f2937;
+  border-color: #374151;
+}
