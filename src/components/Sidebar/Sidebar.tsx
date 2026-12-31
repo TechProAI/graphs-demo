@@ -232,7 +232,7 @@ export default function Sidebar() {
         {sidebarCollapsed ? '' : <p>consoles</p>}
         <div className="nav-links">
           {navigationLinks.map((navLink) => (
-            <Link to={`${navLink.id}`}>
+            <Link to={`${navLink.id}`} key={navLink.id}>
               <button onClick={() => setActiveTab(navLink.id)} className={`${activeTab === navLink.id ? 'active-tab' : ''}`}>{navLink.icon}{sidebarCollapsed ? '' : <span>{navLink.title}</span>}</button>
             </Link>
           ))}

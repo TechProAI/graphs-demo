@@ -1,0 +1,92 @@
+.unit-search-container {
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.unit-search-main {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.unit-search-header {
+    color: #5A655F;
+    font-size: 10px;
+    letter-spacing: .11em;
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    text-transform: uppercase;
+}
+.unit-search-input {
+    flex: 1 1 0%;
+    min-width: 320px;
+    max-width: 500px;
+    background-color: #111917;
+    border-radius: 6px;
+    border: 1px solid #202B26;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+}
+.unit-search-input .search-icon {
+    color: #5A655F;
+}
+.unit-search-input input {
+    padding: 8px 6px;
+    background: none;
+    border: none;
+    color: #5A655F;
+    outline: none;
+    flex: 1 1 0%;
+}
+.unit-attention-btn {
+    display: flex;
+    align-items: center;
+    padding: 6px 11px;
+    background-color: #16201C;
+    border-radius: 6px;
+    border: 1px solid #16201C;
+    color: #B4C0B8;
+    font-size: 12px;
+    gap: 6px;
+    border: 1px solid #202B26;
+}
+.unit-attention-btn p {
+    margin: 0;
+}
+.unit-attention-btn:hover {
+    background-color: #1C2723;
+    color: #EDF3EE;
+}
+.random-unit-buton {
+    display: flex;
+    align-items: center;
+    color: #B4C0B8;
+    font-size: 12px;
+    gap: 6px; 
+    padding: 6px 11px;
+    border-radius: 6px;
+    border: 1px solid #202B26;
+}
+.random-unit-buton p {
+    margin: 0;
+}
+.serialised-unit {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+.serialised-unit .serialised-unit-title {
+    color: #5A655F;
+    font-size: 10px;
+    letter-spacing: .11em;
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    text-transform: uppercase;
+    margin: 0;
+}
+.serialised-unit .serialised-unit-value {
+    color: white;
+    margin: 0;
+    text-align: end;
+    font-weight: 700;
+}
